@@ -7,5 +7,6 @@ add_custom_target(theme ALL
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
     VERBATIM)
 if(BUILD_TESTING)
+    add_test(NAME icon-generation COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_icons.py")
     add_test(NAME theme-assets COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/check.py" "${CMAKE_CURRENT_BINARY_DIR}/theme")
 endif()

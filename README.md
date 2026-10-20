@@ -42,3 +42,32 @@ and GRUB properties in `theme/theme.txt`, then rebuild. Keep references unchange
 See [design](docs/DESIGN.md), [asset provenance](ASSET_PROVENANCE.md), and the
 [GRUB theme reference](https://www.gnu.org/software/grub/manual/grub/html_node/Theme-file-format.html).
 Compatibility is limited to verified toolchains; see `docs/VERIFICATION.md`.
+
+## Local OS icons
+
+Linux uses the bundled color Tux; Windows keeps the original “W” badge.
+No official distro or Microsoft logos are bundled. To supply your own icons:
+
+1. Create the ignored folder `assets/icons.local/`.
+2. Add top-level SVG or PNG files named for GRUB classes, such as `arch.svg`,
+   `ubuntu.png`, or `windows.svg`. Use only one file per stem.
+3. Run `task build` (or `task test`) and use the rebuilt `build/theme/`.
+
+Icons are centered in transparent 32×32 RGBA PNGs with their aspect ratio
+preserved. Unrelated files and subdirectories are ignored; duplicate stems and
+invalid supported images fail the build. Source files are never modified.
+Local icons override bundled icons and aliases. The existing `arch`, `archlinux`
+and `gnu-linux` aliases otherwise use the final `linux` icon; `efi` uses the final
+`firmware` icon. Overriding `linux.svg` therefore also updates those Linux aliases.
+Removing a local file and rebuilding restores its fallback or removes a custom-only
+icon from the generated output.
+
+GRUB selects icons through native menu classes: `--class ubuntu --class gnu-linux`
+uses `ubuntu.png` when supplied, otherwise Tux. Without a Windows override,
+`--class windows` uses “W”. Entries with no matching class remain iconless.
+The theme does not infer OS names from titles or change host GRUB configuration.
+You are responsible for redistribution rights to your custom images.
+
+Bundled Tux artwork is third-party CC0 artwork, credited to Larry Ewing (original
+Tux made with GIMP), Garrett LeSage and IFo Hancroft. Its original notice and CC0
+license are copied into `build/theme/licenses/`; see [provenance](ASSET_PROVENANCE.md).

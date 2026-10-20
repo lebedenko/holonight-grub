@@ -55,3 +55,27 @@ No physical-machine boot, host installation/uninstallation, Secure Boot or
 other toolchain compatibility was tested. Image redistribution licensing is
 recorded as unresolved in `ASSET_PROVENANCE.md`. This milestone changes no host
 bootloader configuration or neighboring repository.
+
+## Tux and local icons (2026-10-21)
+
+- Focused `tests/test_icons.py` passed with real Inkscape/ImageMagick and temporary
+  geometric fixtures: SVG/PNG overrides, alias precedence, generic overrides,
+  absent local folder, removal/rebuild, ignored files/directories, duplicate stems,
+  invalid images, centered aspect preservation, transparency and 32×32 8-bit RGBA.
+- `task test` passed both CTest suites. Asset checks now require 32×32 class icons
+  and the redistributed Tux notice/CC0 license. `task reuse` passed.
+- Fresh QEMU captures at UEFI 1280×720, 1920×1080 and 2560×1440 plus BIOS
+  1920×1080 were inspected. Requested framebuffer sizes matched. Tux remains
+  readable and Windows retains “W”. Selection, submenu return, scrolling,
+  long-title clipping, unmatched icons, countdown cancellation and synthetic
+  countdown expiry passed. See `build/evidence/icon-contact-sheet.png`,
+  `icon-detail.png` and `icon-expiry-sheet.png`.
+- Additional UEFI 1920×1080 evidence under
+  `build/local-icon-preview/build/evidence/uefi-1920x1080/` uses a cyan rectangular
+  Ubuntu SVG and a yellow portrait Windows PNG. Both render centered with their
+  aspect ratios preserved. The first synthetic entry uses
+  `--class missing-distro --class gnu-linux` and correctly shows Tux; the submenu
+  uses `--class ubuntu --class gnu-linux` and shows the custom SVG.
+  Temporary sources were removed and default assets rebuilt afterward.
+- The sandbox blocked local QMP and REUSE multiprocessing sockets; these checks
+  passed after approved reruns outside that restriction.

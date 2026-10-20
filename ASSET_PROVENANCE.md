@@ -7,8 +7,8 @@
 - `assets/artwork/logo.svg`: unchanged copy of `holonight-shell/assets/holonight-logo.svg`.
   That repository's aggregate REUSE metadata attributes Andrii L, 2026, under
   GPL-3.0-or-later (see `LICENSE`).
-- Other editable SVG artwork and scripts: created for this project,
-  GPL-3.0-or-later. The small class icons are original geometric letter marks,
+- Other editable SVG artwork (excluding Tux below) and scripts: created for this project,
+  GPL-3.0-or-later. The Windows and firmware class icons are original geometric letter marks,
   not official distribution or Microsoft logos.
 - `assets/fonts/InterVariable.ttf`: Inter 4.1, from installed `inter-font 4.1-1`;
   Rasmus Andersson, SIL OFL 1.1. See `LICENSES/Inter-OFL.txt` and
@@ -19,3 +19,21 @@
 
 Generated PNG and PF2 files belong under `build/` and inherit the applicable
 source asset licenses. Font conversion does not replace the OFL license.
+
+## Tux Linux icon
+
+`assets/artwork/icons/linux.svg` is an unchanged copy of `tux.svg` from
+https://github.com/garrett/Tux at revision
+`ecd40de64250ea2b24c849e901c3297ad01e54f6`.
+
+SHA-256: `a31038faddfc457ada7948ab18c5cd8bad68863f5520144d5cbed5acb84f7b33`.
+
+Upstream publishes this vector artwork under CC0-1.0 (public domain dedication).
+The original Tux illustration was made by Larry Ewing using GIMP; Garrett LeSage
+redrew it in Inkscape, and IFo Hancroft refined and cleaned it up. The preserved
+[upstream notice](assets/artwork/icons/Tux-NOTICE.md) retains those acknowledgments.
+See [CC0](LICENSES/CC0-1.0.txt) and the adjacent REUSE license sidecars.
+The [Kernel.org FAQ](https://kernel.org/faq.html) also records credited commercial
+reuse of Larry Ewing's Tux. This artwork is distinct from project-owned GPL artwork.
+Both the notice and CC0 text are included in generated themes under `licenses/`.
+User-supplied local icons retain their own rights and are not licensed by this project.

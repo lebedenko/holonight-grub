@@ -21,6 +21,12 @@ for png in out.rglob('*.png'):
     assert data[:8] == b'\x89PNG\r\n\x1a\n', png
     assert all(struct.unpack('>II', data[16:24])), png
     assert data[24] == 8 and data[25] in (2, 6), f'GRUB needs 8-bit RGB/RGBA PNG: {png}'
+for name in ('linux', 'windows', 'firmware', 'arch', 'archlinux', 'gnu-linux', 'efi'):
+    assert (out / 'icons' / f'{name}.png').is_file(), name
+for icon in (out / 'icons').glob('*.png'):
+    assert struct.unpack('>II', icon.read_bytes()[16:24]) == (32, 32), icon
+for notice in ('Tux-NOTICE.md', 'CC0-1.0.txt'):
+    assert (out / 'licenses' / notice).is_file(), notice
 for font in ('Inter Regular 20', 'Inter Regular 24', 'Rajdhani Regular 40'):
     assert any(font.encode() in p.read_bytes() for p in out.glob('*.pf2')), f'Missing loaded font {font}'
 for resolution in ('1280x720', '1920x1080', '2560x1440'):
