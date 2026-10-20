@@ -1,0 +1,14 @@
+version: '3'
+tasks:
+  build:
+    cmds:
+      - cmake -S . -B build
+      - cmake --build build
+  test:
+    deps: [build]
+    cmds:
+      - ctest --test-dir build --output-on-failure
+  preview:
+    deps: [build]
+    cmds:
+      - python3 scripts/preview.py {{.CLI_ARGS}}
