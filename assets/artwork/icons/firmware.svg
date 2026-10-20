@@ -1,1 +1,6 @@
+<!--
+SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M16 1H31V16L16 31H1V16Z" fill="#243958" stroke="#8edfff"/><text x="16" y="22" text-anchor="middle" fill="#e6edff" font-family="sans-serif" font-size="18">F</text></svg>

@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 <defs><linearGradient id="a"><stop stop-color="#65dcff"/><stop offset="1" stop-color="#8061d8"/></linearGradient></defs>
 <g fill="none" stroke="url(#a)" opacity=".5"><path d="M48 0V72 M104 300V710L336 870H800 M1860 0V246 M1860 730V850 M48 982L106 928H800L870 962H1500L1580 938H1800L1870 980V1026H106Z"/><path d="M740 156L758 140H1080 M160 472H245"/></g></svg>

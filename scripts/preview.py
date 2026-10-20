@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Disposable ISO/QEMU preview; no host block devices or network."""
 import argparse
 import json

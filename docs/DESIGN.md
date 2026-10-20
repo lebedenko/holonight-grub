@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # HoloNight GRUB theme and disposable preview
 
 The first milestone styles GRUB's native dynamic menu using the supplied space
@@ -36,5 +41,4 @@ nine-slices, generated font names and rescue configuration syntax. Screenshots
 must also be inspected: passing static checks cannot validate theme rendering.
 
 Host installation/uninstallation and umbrella integration are intentionally
-outside this milestone. Supplied reference image licensing still needs owner
-clarification before public redistribution.
+outside this milestone. Asset licensing and owner authorization are recorded in `ASSET_PROVENANCE.md`.

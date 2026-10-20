@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # Local verification
 
 Verified on 2026-10-18/19 using GRUB `2:2.16-1`, QEMU 11.1.2,
@@ -52,8 +57,8 @@ Implementation corrections found through real boots:
 - Advertise the requested virtual display resolution through QEMU's EDID.
 
 No physical-machine boot, host installation/uninstallation, Secure Boot or
-other toolchain compatibility was tested. Image redistribution licensing is
-recorded as unresolved in `ASSET_PROVENANCE.md`. This milestone changes no host
+other toolchain compatibility was tested. Image redistribution licensing and the owner authorization are
+recorded in `ASSET_PROVENANCE.md`. This milestone changes no host
 bootloader configuration or neighboring repository.
 
 ## Tux and local icons (2026-10-21)

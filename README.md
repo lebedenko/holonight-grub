@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 # HoloNight GRUB
 
 A standalone dark GRUB theme with native dynamic menu cards and an isolated QEMU
@@ -42,6 +47,16 @@ and GRUB properties in `theme/theme.txt`, then rebuild. Keep references unchange
 See [design](docs/DESIGN.md), [asset provenance](ASSET_PROVENANCE.md), and the
 [GRUB theme reference](https://www.gnu.org/software/grub/manual/grub/html_node/Theme-file-format.html).
 Compatibility is limited to verified toolchains; see `docs/VERIFICATION.md`.
+
+Project-owned code, documentation, and artwork are licensed under
+[GPL-3.0-or-later](LICENSE). The bundled Inter and Rajdhani fonts remain under
+[OFL-1.1](LICENSES/OFL-1.1.txt); their original notices are preserved in
+[Inter-OFL.txt](assets/fonts/Inter-OFL.txt) and
+[Rajdhani-OFL.txt](assets/fonts/Rajdhani-OFL.txt).
+
+License validation requires the REUSE tool (`reuse`), available separately from
+the build dependencies. Run `task reuse` to check licensing metadata across the
+repository; this task runs independently of builds and tests.
 
 ## Local OS icons
 

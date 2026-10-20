@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Check asset contracts consumed by the native theme and rescue config."""
 from pathlib import Path
 import re
