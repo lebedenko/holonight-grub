@@ -69,8 +69,8 @@ def main():
     run('inkscape', ROOT / 'assets/artwork/logo.svg', '-w', '64', '-h', '64', '-o', out / 'logo.png')
     for name in ('normal', 'selected', 'scroll', 'thumb'):
         run('inkscape', ROOT / f'assets/artwork/{name}.svg', '-o', work / f'{name}.png')
-        # Fixed corners retain angled edges; only the straight regions stretch.
-        xs, ys = ((0, 24), (24, 80), (104, 24)), ((0, 16), (16, 48), (64, 16))
+        # Keep chamfers in fixed corners and the chevron in the 56-pixel middle band.
+        xs, ys = ((0, 48), (48, 32), (80, 48)), ((0, 16), (16, 56), (72, 16))
         if name in ('scroll', 'thumb'):
             xs = ys = ((0, 2), (2, 2), (4, 2))
         for row, (y, h) in zip(('n', '', 's'), ys):

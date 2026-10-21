@@ -84,3 +84,40 @@ bootloader configuration or neighboring repository.
   Temporary sources were removed and default assets rebuilt afterward.
 - The sandbox blocked local QMP and REUSE multiprocessing sockets; these checks
   passed after approved reruns outside that restriction.
+
+## Menu-item frames (2026-10-21)
+
+- Updated normal/selected artwork together: small fixed-corner chamfers,
+  translucent fills, thin outlines, thicker left accents and centered right
+  chevrons. The selected state uses cyan accents with identical geometry.
+  Sources are 128×88; slices retain 24×16 corners and a 56-pixel middle band.
+  Menu placement, item dimensions, spacing, fonts and icons are unchanged.
+- `task test` passed both CTest suites; `task reuse` passed after an approved
+  rerun allowing its local multiprocessing socket. `git diff --check` passed.
+- Fresh QEMU captures passed at UEFI 1280×720, 1920×1080 and 2560×1440 plus
+  BIOS 1920×1080. All seven captures per mode match the requested dimensions.
+  Inspected clean slice joins, consistent chamfers, centered chevrons, readable
+  selection and long-title clipping before the chevron. Scrolling, submenu
+  return, unmatched icons, countdown cancellation and synthetic expiry passed.
+- Evidence is local under `build/evidence/`, including
+  `<firmware>-<resolution>-frames.png` contact sheets. QEMU required approved
+  execution outside the sandbox to bind its private local QMP socket.
+
+## Card padding and accent joins (2026-10-21)
+
+- Both 128×88 frame sources now have continuous left accents following both
+  chamfers, with the thin outline drawn last over the accent. Colors and
+  transparency are preserved. Horizontal slices are 48/32/48; vertical slices
+  remain 16/56/16. Icons are inset 48 pixels and chevron tips sit 32 pixels
+  inside the right edge; card placement, dimensions, vertical spacing, fonts
+  and icon sizes are unchanged.
+- `task test` passed both suites; `task reuse` and `git diff --check` passed.
+  REUSE and QEMU needed approved execution outside the sandbox for local sockets.
+- Fresh UEFI captures at 1280×720, 1920×1080 and 2560×1440 and BIOS captures at
+  1920×1080 match all requested framebuffer dimensions. Full-size menu crops
+  show clean left corners and slice joins in both states, increased icon insets
+  and long titles clipped before the chevron. Selection, submenu return,
+  scrolling, unmatched icons, countdown cancellation and synthetic expiry passed.
+- Local evidence: `build/evidence/padding-contact-sheet.png`,
+  `build/evidence/<firmware>-<resolution>-padding-detail.png`, and seven PPM
+  captures per firmware/resolution folder. Supplied reference images are unchanged.

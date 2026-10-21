@@ -19,13 +19,25 @@ selection independent of the host's font configuration. Identical input and tool
 versions give reproducible asset generation; different renderer versions may
 produce different bytes.
 
-The cards use 24-pixel horizontal and 16-pixel vertical corners, preserving their
-angles while straight edges and centers stretch. Placement is proportional;
+The cards use 48-pixel horizontal and 16-pixel vertical slices, preserving their
+small chamfers while straight edges and centers stretch. Both card sources are
+128×88 with a 56-pixel middle band matching the native item height. Dark
+translucent fills, thin muted-blue outlines, thicker left accents and right
+chevrons follow the reference; selection uses cyan accents and a subtle blue
+fill without changing geometry. Chevrons stay inside the fixed right border,
+outside the title area. Placement is proportional;
 fonts and icons remain fixed for readability. GRUB handles scrolling, clipping,
 selection and submenu navigation. Class icons are optional: unknown classes leave
 an empty icon slot. Unlike the mockup, native entries have no subtitle. Two
 components share GRUB's reserved `__timeout__` ID: a live text label and a circular
 indicator. GRUB hides them both when keyboard input cancels the countdown.
+
+The icon inset is 48 pixels. The fixed right slice reserves space for the
+chevron, whose tip sits 32 pixels inside the card edge, and clips long titles
+before it. Both frame states use a continuous left accent following the two
+chamfers, with the thin outer outline drawn over the accent for a clean join.
+The 128×88 source is sliced horizontally at 48/32/48 and vertically at 16/56/16;
+card placement, outer dimensions, vertical spacing, fonts and icon sizes stay unchanged.
 
 The preview creates a private temporary ISO tree and an ISO with grub-mkrescue.
 It attaches only that ISO and, under UEFI, read-only firmware code plus a private
