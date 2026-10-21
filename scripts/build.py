@@ -77,8 +77,8 @@ def main():
             for col, (x, w) in zip(('w', '', 'e'), xs):
                 part = row + col or 'c'
                 run('magick', work / f'{name}.png', '-crop', f'{w}x{h}+{x}+{y}', '+repage', f'PNG32:{out / f"{name}_{part}.png"}')
-    run('magick', '-size', '8x8', 'xc:none', f'PNG32:{out / "center.png"}')
-    run('magick', '-size', '3x3', 'xc:#73dcff', f'PNG32:{out / "tick.png"}')
+    for name in ('center', 'tick'):
+        run('inkscape', ROOT / f'assets/artwork/{name}.svg', '-o', out / f'{name}.png')
     generate_icons(ROOT / 'assets/artwork/icons', ROOT / 'assets/icons.local', out / 'icons')
     notices = out / 'licenses'
     notices.mkdir(exist_ok=True)

@@ -121,3 +121,28 @@ bootloader configuration or neighboring repository.
 - Local evidence: `build/evidence/padding-contact-sheet.png`,
   `build/evidence/<firmware>-<resolution>-padding-detail.png`, and seven PPM
   captures per firmware/resolution folder. Supplied reference images are unchanged.
+
+## Countdown arc (2026-10-21)
+
+- Replaced 24 square ticks with 128 overlapping antialiased round cyan ticks
+  over a translucent blue track. New editable `center.svg` and `tick.svg` use
+  the existing Inkscape pipeline and final 8-bit RGBA conversion. The 36×36
+  bounds, position, adjacent label, spacing and timeout contracts are preserved.
+  An explicit `start_angle = -90deg` starts clockwise depletion at twelve o’clock.
+- `task test` passed both CTest suites after rebuilding. `task reuse` and
+  `git diff --check` passed. QEMU and REUSE required approved execution outside
+  the sandbox to create their private local sockets.
+- Fresh UEFI 1280×720, 1920×1080 and 2560×1440 captures and BIOS 1920×1080
+  captures were inspected. All 40 PPM images match requested dimensions.
+  A local capture wrapper used a synthetic 35-second timeout and added
+  snapshots near full (32–33 seconds remaining), around halfway (20–21)
+  and near expiry (7–8). Production timing and preview interfaces are unchanged.
+- The arc stays continuous with a transparent interior and faint track; no
+  visible gaps, clipping or repaint trails appeared across the sampled states.
+  GRUB’s integer tick placement leaves minor pixel stepping at this small size.
+  Depletion proceeds clockwise from the top. Keyboard input hides both timeout
+  components. Selection, submenu return, long-title clipping, missing icons,
+  scrolling and synthetic expiry were also inspected successfully.
+- Local evidence: `build/evidence/countdown-phases.png`,
+  `build/evidence/countdown-navigation.png`, and per-mode `countdown-detail.png`
+  plus `08-near-full.ppm`, `09-halfway.ppm` and `10-near-expiry.ppm`.

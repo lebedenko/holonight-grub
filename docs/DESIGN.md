@@ -31,6 +31,11 @@ selection and submenu navigation. Class icons are optional: unknown classes leav
 an empty icon slot. Unlike the mockup, native entries have no subtitle. Two
 components share GRUB's reserved `__timeout__` ID: a live text label and a circular
 indicator. GRUB hides them both when keyboard input cancels the countdown.
+The 36×36 indicator uses 128 overlapping antialiased cyan round ticks over a
+faint translucent blue track with a transparent interior. Depletion starts at
+twelve o’clock and erases clockwise. Editable `center.svg` and `tick.svg` render
+to 8-bit RGBA bitmaps; the 4×4 tick gives GRUB a 15-pixel placement radius.
+Integer pixel placement limits smoothness at this small size.
 
 The icon inset is 48 pixels. The fixed right slice reserves space for the
 chevron, whose tip sits 32 pixels inside the card edge, and clips long titles

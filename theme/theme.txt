@@ -24,7 +24,7 @@ terminal-font: "Inter Regular 20"
 + circular_progress {
   id = "__timeout__" left = 8% top = 82% width = 36 height = 36
   center_bitmap = "center.png" tick_bitmap = "tick.png"
-  num_ticks = 24 ticks_disappear = true
+  num_ticks = 128 start_angle = -90deg ticks_disappear = true
 }
 + label { id = "__timeout__" left = 8%+52 top = 82%+4 width = 75% height = 30 font = "Inter Regular 20" color = "#92e8ff" text = "AUTO BOOT IN %d s" }
 + label { left = 8% top = 90%+4 width = 84% height = 26 font = "Inter Regular 20" color = "#95a7c7" text = "UP / DOWN  Select     ENTER  Boot     E  Edit     C  Console     ESC  Back" }
