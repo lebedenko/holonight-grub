@@ -146,3 +146,29 @@ bootloader configuration or neighboring repository.
 - Local evidence: `build/evidence/countdown-phases.png`,
   `build/evidence/countdown-navigation.png`, and per-mode `countdown-detail.png`
   plus `08-near-full.ppm`, `09-halfway.ppm` and `10-near-expiry.ppm`.
+
+## Smooth static text (2026-10-21)
+
+- Branding (unchanged logo, HOLONIGHT and BOOT MANAGER), keyboard hints and
+  AUTO BOOT IN now use transparent PNGs rendered at 4× size from explicit bundled
+  fonts and downsampled to 8-bit RGBA. Fixed branding offsets match the 1080p
+  arrangement. Native PF2 ascent metrics set raster baselines; the live `%d s`
+  label begins eight pixels after the 144-pixel prefix. SIMPLE. BEAUTIFUL. is
+  removed; only Inter 20/24 PF2 files are generated and loaded.
+- `task test` passed both suites; final CTest and `git diff --check` passed.
+  `task reuse` passed with approved access to its local multiprocessing socket.
+  Asset checks cover the three PNG dimensions/transparency, remaining PF2 fonts,
+  native seconds template and three reserved timeout IDs.
+- Fresh isolated QEMU captures at UEFI 1280×720, 1920×1080 and 2560×1440 plus
+  BIOS 1920×1080 were inspected. All 32 framebuffer dimensions match the requested
+  modes. Header/footer fit and fixed sizing, smooth raster text, countdown
+  baseline alignment, changing digits, cancellation, selection, submenu return,
+  scrolling, missing icons, long-title clipping and synthetic expiry passed.
+  The zero-tick native circular progress component displays the prefix center
+  bitmap and hides with the live seconds and ring on keyboard cancellation.
+- An untracked local wrapper adds `08-digits.ppm` two seconds after the first
+  capture. It uses synthetic timeouts of 25 or 35 seconds; production preview
+  timing and interfaces are unchanged. QEMU required approved execution to bind
+  its private QMP socket. Evidence: per-mode `*-static.png` contact sheets,
+  `static-branding-detail.png` and `static-countdown-detail.png` under
+  `build/evidence/`, alongside the eight captures per firmware/resolution.

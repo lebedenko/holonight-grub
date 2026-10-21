@@ -30,7 +30,7 @@ for icon in (out / 'icons').glob('*.png'):
     assert struct.unpack('>II', icon.read_bytes()[16:24]) == (32, 32), icon
 for notice in ('Tux-NOTICE.md', 'CC0-1.0.txt'):
     assert (out / 'licenses' / notice).is_file(), notice
-for font in ('Inter Regular 20', 'Inter Regular 24', 'Rajdhani Regular 40'):
+for font in ('Inter Regular 20', 'Inter Regular 24'):
     assert any(font.encode() in p.read_bytes() for p in out.glob('*.pf2')), f'Missing loaded font {font}'
 for resolution in ('1280x720', '1920x1080', '2560x1440'):
     cfg = config(resolution, 15)
@@ -38,5 +38,14 @@ for resolution in ('1280x720', '1920x1080', '2560x1440'):
     subprocess.run(['grub-script-check'], input=cfg, text=True, check=True)
     for font in re.findall(r'loadfont /boot/grub/themes/holonight/(.*)', cfg):
         assert (out / font).exists()
-assert text.count('id = "__timeout__"') == 2
-print('Resource paths, PNGs, nine-slices, PF2 names and GRUB configurations passed.')
+assert text.count('id = "__timeout__"') == 3
+assert {p.name for p in out.glob('*.pf2')} == {'inter-20.pf2', 'inter-24.pf2'}
+for name, dimensions in (('branding.png', (280, 138)), ('hints.png', (800, 26)),
+                         ('auto-boot.png', (144, 30))):
+    data = (out / name).read_bytes()
+    assert struct.unpack('>II', data[16:24]) == dimensions, name
+    assert data[25] == 6, f'Static text needs transparency: {name}'
+assert 'text = "%d s"' in text
+assert 'num_ticks = 0' in text and 'center_bitmap = "auto-boot.png"' in text
+assert not re.search(r'text = "(?!%d s)[^"\n]+"', text)
+print('Resource paths, static text, PNGs, nine-slices, PF2 names and GRUB configurations passed.')

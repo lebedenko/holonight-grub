@@ -54,6 +54,32 @@ def generate_icons(source_dir, local_dir, output_dir):
         for name in expected:
             shutil.copy2(stage / name, output_dir / name)
 
+def generate_static_text(work, out):
+    """Supersample fixed text with explicit bundled fonts and baseline positions."""
+    def render(name, width, height, labels, logo=False):
+        args = ['magick', '-size', f'{width * 4}x{height * 4}', 'xc:none']
+        if logo:
+            run('inkscape', ROOT / 'assets/artwork/logo.svg', '-w', '256',
+                '-h', '256', '-o', work / 'logo.png')
+            args += [work / 'logo.png', '-geometry', '+0+0', '-composite']
+        for text, font, size, color, x, baseline in labels:
+            args += ['-font', ROOT / 'assets/fonts' / font, '-pointsize', size * 4,
+                     '-fill', color, '-annotate', f'+{x * 4}+{baseline * 4}', text]
+        run(*args, '-resize', f'{width}x{height}', f'PNG32:{out / name}')
+
+    # Baselines match grub-mkfont ascents: Rajdhani 40 = 36, Inter 20 = 23.
+    render('branding.png', 280, 138, [
+        ('HOLONIGHT', 'Rajdhani-Regular.otf', 40, '#e6edff', 80, 41),
+        ('BOOT MANAGER', 'InterVariable.ttf', 20, '#95a7c7', 0, 131),
+    ], logo=True)
+    render('hints.png', 800, 26, [
+        ('UP / DOWN  Select     ENTER  Boot     E  Edit     C  Console     ESC  Back',
+         'InterVariable.ttf', 20, '#95a7c7', 0, 23),
+    ])
+    render('auto-boot.png', 144, 30, [
+        ('AUTO BOOT IN', 'InterVariable.ttf', 20, '#92e8ff', 0, 23),
+    ])
+
 def main():
     out = pathlib.Path(sys.argv[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -66,7 +92,9 @@ def main():
     wallpaper = ROOT / 'assets/wallpaper.png'
     run('inkscape', ROOT / 'assets/artwork/overlay.svg', '-w', '3840', '-h', '2160', '-o', work / 'overlay.png')
     run('magick', wallpaper, work / 'overlay.png', '-compose', 'over', '-composite', f'PNG24:{out / "wallpaper.png"}')
-    run('inkscape', ROOT / 'assets/artwork/logo.svg', '-w', '64', '-h', '64', '-o', out / 'logo.png')
+    generate_static_text(work, out)
+    (out / 'logo.png').unlink(missing_ok=True)
+    (out / 'rajdhani-40.pf2').unlink(missing_ok=True)
     for name in ('normal', 'selected', 'scroll', 'thumb'):
         run('inkscape', ROOT / f'assets/artwork/{name}.svg', '-o', work / f'{name}.png')
         # Keep chamfers in fixed corners and the chevron in the 56-pixel middle band.
@@ -89,7 +117,6 @@ def main():
         run('magick', png, '-strip', '-define', 'png:exclude-chunks=date,time', f'PNG32:{png}')
     for family, filename, sizes in (
         ('Inter', 'InterVariable.ttf', (20, 24)),
-        ('Rajdhani', 'Rajdhani-Regular.otf', (40,)),
     ):
         for size in sizes:
             run('grub-mkfont', '-n', family, '-s', size, '-o', out / f'{family.lower()}-{size}.pf2', ROOT / 'assets/fonts' / filename)

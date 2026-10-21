@@ -61,7 +61,6 @@ set gfxmode={resolution}x32,auto
 videoinfo
 loadfont /boot/grub/themes/holonight/inter-20.pf2
 loadfont /boot/grub/themes/holonight/inter-24.pf2
-loadfont /boot/grub/themes/holonight/rajdhani-40.pf2
 set gfxterm_font="Inter Regular 20"
 terminal_output gfxterm
 set theme=/boot/grub/themes/holonight/theme.txt

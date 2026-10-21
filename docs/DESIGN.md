@@ -19,6 +19,16 @@ selection independent of the host's font configuration. Identical input and tool
 versions give reproducible asset generation; different renderer versions may
 produce different bytes.
 
+Fixed text is rasterized with ImageMagick at 4× size and downsampled to 8-bit
+RGBA PNGs using explicit bundled font paths. `branding.png` combines the unchanged
+logo, Rajdhani 40 HOLONIGHT at (80, 5) and Inter 20 BOOT MANAGER at (0, 108),
+anchored at 8%/8% with fixed 280×138 bounds. Baselines preserve the PF2 ascents
+(36 pixels for Rajdhani 40 and 23 for Inter 20). `hints.png` keeps the existing
+footer wording and position. `auto-boot.png` is 144×30; the live seconds begin
+eight pixels after it on the same baseline. Only Inter 20/24 PF2 files are
+built and loaded for native menu, seconds and console text. Rajdhani remains
+bundled solely for raster branding. The SIMPLE. BEAUTIFUL. label is removed.
+
 The cards use 48-pixel horizontal and 16-pixel vertical slices, preserving their
 small chamfers while straight edges and centers stretch. Both card sources are
 128×88 with a 56-pixel middle band matching the native item height. Dark
@@ -28,9 +38,12 @@ fill without changing geometry. Chevrons stay inside the fixed right border,
 outside the title area. Placement is proportional;
 fonts and icons remain fixed for readability. GRUB handles scrolling, clipping,
 selection and submenu navigation. Class icons are optional: unknown classes leave
-an empty icon slot. Unlike the mockup, native entries have no subtitle. Two
-components share GRUB's reserved `__timeout__` ID: a live text label and a circular
-indicator. GRUB hides them both when keyboard input cancels the countdown.
+an empty icon slot. Unlike the mockup, native entries have no subtitle. Three
+components share GRUB's reserved `__timeout__` ID: a live `%d s` label, a circular
+indicator and the static prefix. GRUB hides all three when keyboard input cancels
+the countdown. The prefix uses a second native `circular_progress` with
+`num_ticks = 0`, a valid tick bitmap and `auto-boot.png` as its center bitmap;
+this gives fixed artwork the same native timeout visibility as the live label.
 The 36×36 indicator uses 128 overlapping antialiased cyan round ticks over a
 faint translucent blue track with a transparent interior. Depletion starts at
 twelve o’clock and erases clockwise. Editable `center.svg` and `tick.svg` render
