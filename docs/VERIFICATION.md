@@ -172,3 +172,27 @@ bootloader configuration or neighboring repository.
   its private QMP socket. Evidence: per-mode `*-static.png` contact sheets,
   `static-branding-detail.png` and `static-countdown-detail.png` under
   `build/evidence/`, alongside the eight captures per firmware/resolution.
+
+
+## Packaging and removal (2026-10-21)
+
+- Added `task package`, a standard-library archive writer, and the standalone
+  Bash installer. The root archive includes generated runtime files, custom
+  icons, GPL/OFL texts, original font notices, and existing Tux/CC0 notices.
+- Fourteen isolated Python unittest cases exercise archive contents and executable
+  permissions, invocation from another directory, install/reinstall, custom icon
+  preservation, complete/repeated removal without adjacent theme resources,
+  previous theme disabling, drop-ins, conflicting font/terminal overrides,
+  command selection, arguments, root requirements, unsupported layouts,
+  ownership/symlink checks, missing resources/nine-slices, copy failures,
+  partial configuration writes, and rollback after regeneration failure.
+  Test copies rewrite fixed paths and mock GRUB commands; host GRUB commands
+  cannot be selected by the fixtures.
+- Focused tests, `task package`, `task test` (all three CTest suites), Bash syntax,
+  and REUSE validation passed. REUSE required approved execution outside the
+  sandbox for its local multiprocessing socket. A separate isolated smoke check
+  installed and removed the actual built runtime assets successfully.
+- No artwork or layout changed; additional QEMU captures were unnecessary.
+  Physical-machine installation/removal, Secure Boot, and nonstandard bootloader
+  layouts remain unverified. Transaction rollback handles command failures and
+  catchable signals; it cannot guarantee recovery after power loss or SIGKILL.

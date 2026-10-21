@@ -7,6 +7,10 @@ tasks:
     cmds:
       - cmake -S . -B build
       - cmake --build build
+  package:
+    cmds:
+      - cmake -S . -B build
+      - cmake --build build --target package-theme
   test:
     deps: [build]
     cmds:

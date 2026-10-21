@@ -27,7 +27,7 @@ task preview -- --resolution 2560x1440 --capture --timeout 25
 The default is UEFI at 1920×1080. QEMU opens a display for interactive preview;
 close it to stop the VM. All entries are synthetic. Use arrows, Enter and Escape
 to navigate; E edits an entry and C opens GRUB's console. Host boot files and
-firmware settings are never changed. There is no host installation target.
+firmware settings are never changed by builds, tests, or previews.
 
 `--capture` saves QMP PPM screenshots and logs under
 `build/evidence/FIRMWARE-WIDTHxHEIGHT/`, then exits. Convert PPMs with
@@ -86,3 +86,48 @@ You are responsible for redistribution rights to your custom images.
 Bundled Tux artwork is third-party CC0 artwork, credited to Larry Ewing (original
 Tux made with GIMP), Garrett LeSage and IFo Hancroft. Its original notice and CC0
 license are copied into `build/theme/licenses/`; see [provenance](ASSET_PROVENANCE.md).
+
+## Package and install
+
+Run `task package` to build `holonight-grub.tar.gz` in the repository root.
+It contains runtime assets (including local icons), license notices, and an
+executable Bash installer. Redistribution rights for custom icons remain your
+responsibility. Packaging never changes the host bootloader.
+
+On Arch or Debian/Ubuntu with an existing standard `/boot/grub` installation:
+
+```sh
+tar -xzf holonight-grub.tar.gz
+sudo ./install.sh
+# Remove HoloNight later, even if the adjacent theme/ has been deleted:
+sudo ./install.sh --uninstall
+```
+
+The installer can run from any working directory. It requires Bash, standard
+GNU filesystem utilities, root privileges, and `update-grub` or `grub-mkconfig`.
+It installs into `/boot/grub/themes/holonight`, disables active `GRUB_THEME`
+assignments in `/etc/default/grub` and `*.cfg` files in `/etc/default/grub.d`,
+and adds a marked block selecting the theme, Inter 20, and `gfxterm` output.
+Your `GRUB_GFXMODE` resolution is preserved. Conflicting terminal or font
+overrides in drop-ins are rejected before changes are committed. Configuration
+files are trusted shell code, as they are for GRUB itself; unusual conditional
+or multiline theme assignments may require manual adjustment before installation.
+See the [GRUB configuration reference](https://www.gnu.org/software/grub/manual/grub/html_node/Simple-configuration.html).
+
+Reinstallation replaces packaged files and preserves additional installed icons.
+An ownership marker protects unrelated existing directories; symlink destinations
+are refused. Uninstall removes the entire owned directory, including added icons,
+and the managed block. Prior theme assignments stay commented; subsequently added
+active assignments are also disabled so GRUB regenerates without a theme. Other
+themes and unrelated configuration are retained.
+
+Configuration generation uses `update-grub` when available, otherwise
+`grub-mkconfig -o /boot/grub/grub.cfg`. No firmware installation command is run.
+Temporary backups restore configuration, installed assets, and `grub.cfg` if an
+operation fails; if restoration itself fails, the error identifies retained
+backups. Successful transactions remove their temporary files. Keep a separate
+system backup for recovery from power loss or forced termination.
+
+Installation/removal has been verified with isolated filesystem fixtures and
+mocked GRUB commands only. Physical-machine installation, Secure Boot, and other
+bootloader layouts remain unverified.

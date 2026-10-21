@@ -70,5 +70,15 @@ scrolling, countdown cancellation and expiry. Static checks cover resource paths
 nine-slices, generated font names and rescue configuration syntax. Screenshots
 must also be inspected: passing static checks cannot validate theme rendering.
 
-Host installation/uninstallation and umbrella integration are intentionally
-outside this milestone. Asset licensing and owner authorization are recorded in `ASSET_PROVENANCE.md`.
+Packaging uses a Python standard-library tar writer, staging runtime output and
+license notices before atomically replacing the root archive. CMake's
+`package-theme` target depends on the theme; `task package` invokes it.
+The standalone Bash installer supports the standard Arch and Debian/Ubuntu GRUB
+layout. It stages configuration and assets, checks effective shell settings in
+configuration source order, and backs up configuration, assets and generated
+`grub.cfg` for rollback. No build or test invokes the installer against host paths.
+Fixture tests rewrite fixed system paths in a private script copy rather than
+exposing a privileged runtime path override. The installer executes trusted GRUB
+configuration as shell code, matching the configuration generator's model.
+Umbrella integration remains outside this milestone. Asset licensing and owner
+authorization are recorded in `ASSET_PROVENANCE.md`.
