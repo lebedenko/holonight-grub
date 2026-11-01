@@ -152,6 +152,34 @@ class InstallerTests(unittest.TestCase):
         self.assertTrue((self.dest / 'theme.txt').is_file())
         self.assertEqual(list(self.grub.glob('.holonight-transaction.*')), [])
 
+    def test_install_and_reinstall_without_source_ownership_preservation(self):
+        cp = self.bin / 'cp'
+        cp.write_text('''#!/bin/bash
+packaged_theme=0
+preserve_ownership=1
+for arg; do
+    case "$arg" in
+        */theme/.) packaged_theme=1 ;;
+        --no-preserve=ownership) preserve_ownership=0 ;;
+    esac
+done
+if (( packaged_theme && preserve_ownership )); then
+    echo 'cp: failed to preserve ownership: Operation not permitted' >&2
+    exit 1
+fi
+exec /usr/bin/cp "$@"
+''')
+        cp.chmod(0o755)
+        self.run_installer()
+        self.assertEqual((self.dest / 'wallpaper.png').read_bytes(), b'png')
+        (self.dest / 'icons/custom.png').write_bytes(b'custom')
+        (self.theme / 'wallpaper.png').write_bytes(b'updated png')
+        self.run_installer()
+        self.assertEqual((self.dest / 'wallpaper.png').read_bytes(), b'updated png')
+        self.assertEqual((self.dest / 'icons/custom.png').read_bytes(), b'custom')
+        self.assertEqual(self.config.read_text().count('# BEGIN HOLONIGHT MANAGED'), 1)
+        self.assertEqual(list(self.grub.glob('.holonight-transaction.*')), [])
+
     def test_partial_configuration_write_failure_rolls_back(self):
         drop = self.dropins / '50-theme.cfg'
         drop.write_text('GRUB_THEME="other"\n')

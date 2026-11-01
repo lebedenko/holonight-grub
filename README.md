@@ -115,6 +115,8 @@ or multiline theme assignments may require manual adjustment before installation
 See the [GRUB configuration reference](https://www.gnu.org/software/grub/manual/grub/html_node/Simple-configuration.html).
 
 Reinstallation replaces packaged files and preserves additional installed icons.
+Packaged files are staged without preserving source ownership; the installed
+theme is explicitly owned by root, with directories set to 755 and files to 644.
 An ownership marker protects unrelated existing directories; symlink destinations
 are refused. Uninstall removes the entire owned directory, including added icons,
 and the managed block. Prior theme assignments stay commented; subsequently added

@@ -122,7 +122,7 @@ CONFIG
     ' bash "${staged[@]}" || fail 'Conflicting GRUB configuration overrides.'
     mkdir "$transaction/theme"
     if (( had_dest )) && [[ -d $dest/icons ]]; then cp -a -- "$dest/icons" "$transaction/theme/icons"; fi
-    cp -a -- "$source_dir/." "$transaction/theme/"
+    cp -a --no-preserve=ownership -- "$source_dir/." "$transaction/theme/"
     echo holonight-grub-v1 > "$transaction/theme/$marker"
     chown -R 0:0 "$transaction/theme"
     find "$transaction/theme" -type d -exec chmod 755 {} +
