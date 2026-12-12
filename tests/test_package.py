@@ -86,6 +86,28 @@ class InstallerTests(unittest.TestCase):
         self.assertIn('# Disabled by HoloNight: GRUB_THEME="later"', self.config.read_text())
         self.run_installer('--uninstall')
 
+    def test_uninstall_without_ownership_preserves_other_theme(self):
+        other = self.dest.with_name('other') / 'theme.txt'
+        other.parent.mkdir(parents=True)
+        other.write_text('another theme\n')
+        drop = self.dropins / '50-theme.cfg'
+        drop.write_text(f'GRUB_THEME="{other}"\n')
+        paths = (self.config, drop, other, self.grub / 'grub.cfg')
+        original = [path.read_bytes() for path in paths]
+
+        self.run_installer('--uninstall')
+        self.assertEqual([path.read_bytes() for path in paths], original)
+        self.assertFalse((self.root / 'calls').exists())
+        (self.bin / 'update-grub').unlink()
+        self.run_installer('--uninstall')
+
+    def test_uninstall_with_only_managed_config_cleans_up(self):
+        with self.config.open('a') as config:
+            config.write('# BEGIN HOLONIGHT MANAGED\nGRUB_THEME="holonight"\n# END HOLONIGHT MANAGED\n')
+        self.run_installer('--uninstall')
+        self.assertNotIn('HOLONIGHT MANAGED', self.config.read_text())
+        self.assertTrue((self.root / 'calls').exists())
+
     def test_dropins_disable_theme_and_reject_terminal_override(self):
         drop = self.dropins / '99-custom.cfg'
         drop.write_text('GRUB_THEME="other"\nGRUB_TERMINAL_OUTPUT=console\n')

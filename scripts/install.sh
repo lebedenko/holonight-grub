@@ -30,6 +30,25 @@ if [[ -e $dest ]]; then
     [[ -d $dest && -f $dest/$marker && ! -L $dest/$marker && $(cat "$dest/$marker") == holonight-grub-v1 ]] || fail 'Existing theme directory is not HoloNight-owned.'
     [[ -z $(find "$dest" -type l -print -quit) ]] || fail 'Installed theme contains symlinks; remove them before proceeding.'
 fi
+files=("$config")
+if [[ -e $dropins || -L $dropins ]]; then
+    [[ -d $dropins && ! -L $dropins ]] || fail 'Symlink configuration directory is unsupported.'
+    for file in "$dropins"/*.cfg; do
+        [[ -e $file || -L $file ]] || continue
+        [[ -f $file && ! -L $file ]] || fail 'Unsupported configuration drop-in.'
+        files+=("$file")
+    done
+fi
+if [[ $mode == uninstall && ! -d $dest ]]; then
+    if grep -Fx -- "$begin" "${files[@]}" >/dev/null; then
+        : # The configuration still needs cleanup.
+    elif [[ $? == 1 ]]; then
+        echo 'HoloNight: no managed theme to uninstall.'
+        exit 0
+    else
+        fail 'Could not read GRUB configuration.'
+    fi
+fi
 if command -v update-grub >/dev/null; then
     generator=(update-grub)
 elif command -v grub-mkconfig >/dev/null; then
@@ -53,15 +72,6 @@ if [[ $mode == install ]]; then
             [[ -s $source_dir/$resource ]] || fail "Missing resource: $resource"
         fi
     done < <(grep -oE '"[^"]*\.(png|pf2)"' "$source_dir/theme.txt" | sed 's/^"//; s/"$//')
-fi
-files=("$config")
-if [[ -e $dropins || -L $dropins ]]; then
-    [[ -d $dropins && ! -L $dropins ]] || fail 'Symlink configuration directory is unsupported.'
-    for file in "$dropins"/*.cfg; do
-        [[ -e $file || -L $file ]] || continue
-        [[ -f $file && ! -L $file ]] || fail 'Unsupported configuration drop-in.'
-        files+=("$file")
-    done
 fi
 # Keep transaction files on the same filesystem as the destination.
 transaction=$(mktemp -d "$grub/.holonight-transaction.XXXXXX")

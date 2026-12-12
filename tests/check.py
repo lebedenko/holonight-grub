@@ -5,6 +5,7 @@
 """Check asset contracts consumed by the native theme and rescue config."""
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -32,10 +33,11 @@ for notice in ('Tux-NOTICE.md', 'CC0-1.0.txt'):
     assert (out / 'licenses' / notice).is_file(), notice
 for font in ('Inter Regular 20', 'Inter Regular 24'):
     assert any(font.encode() in p.read_bytes() for p in out.glob('*.pf2')), f'Missing loaded font {font}'
+script_check = shutil.which('grub-script-check') or shutil.which('grub2-script-check') or 'grub-script-check'
 for resolution in ('1280x720', '1920x1080', '2560x1440'):
     cfg = config(resolution, 15)
     assert 'set gfxterm_font="Inter Regular 20"' in cfg
-    subprocess.run(['grub-script-check'], input=cfg, text=True, check=True)
+    subprocess.run([script_check], input=cfg, text=True, check=True)
     for font in re.findall(r'loadfont /boot/grub/themes/holonight/(.*)', cfg):
         assert (out / font).exists()
 assert text.count('id = "__timeout__"') == 3

@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """Generate all runtime assets without changing source references."""
+import argparse
 import pathlib
 import shutil
 import subprocess
@@ -18,7 +19,7 @@ def generate_icons(source_dir, local_dir, output_dir):
     """Render bundled and optional local class icons; reconcile generated output."""
     sources = {p.stem: p for p in sorted(source_dir.glob('*.svg'))}
     custom = {}
-    if local_dir.exists():
+    if local_dir is not None and local_dir.exists():
         for path in sorted(local_dir.iterdir()):
             if not path.is_file() or path.suffix.lower() not in ('.svg', '.png'):
                 continue
@@ -63,11 +64,16 @@ def generate_static_text(out):
 
 
 def main():
-    out = pathlib.Path(sys.argv[1]).resolve()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=pathlib.Path)
+    parser.add_argument('--bundled-only', action='store_true', help='ignore local icon overrides')
+    options = parser.parse_args()
+    out = options.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     work = out.parent / 'artwork'
     work.mkdir(exist_ok=True)
-    for tool in ('inkscape', 'magick', 'grub-mkfont'):
+    mkfont = shutil.which('grub-mkfont') or shutil.which('grub2-mkfont') or 'grub-mkfont'
+    for tool in ('inkscape', 'magick', mkfont):
         if not shutil.which(tool):
             sys.exit(f'Missing build dependency: {tool}')
     shutil.copy2(ROOT / 'theme/theme.txt', out / 'theme.txt')
@@ -107,7 +113,8 @@ def main():
                 run('magick', work / f'{name}.png', '-crop', f'{w}x{h}+{x}+{y}', '+repage', f'PNG32:{out / f"{name}_{part}.png"}')
     for name in ('center', 'tick'):
         run('inkscape', ROOT / f'assets/artwork/{name}.svg', '-o', out / f'{name}.png')
-    generate_icons(ROOT / 'assets/artwork/icons', ROOT / 'assets/icons.local', out / 'icons')
+    local_icons = None if options.bundled_only else ROOT / 'assets/icons.local'
+    generate_icons(ROOT / 'assets/artwork/icons', local_icons, out / 'icons')
     notices = out / 'licenses'
     notices.mkdir(exist_ok=True)
     for source in (ROOT / 'assets/artwork/icons/Tux-NOTICE.md', ROOT / 'LICENSES/CC0-1.0.txt'):
@@ -119,7 +126,7 @@ def main():
         ('Inter', 'InterVariable.ttf', (20, 24)),
     ):
         for size in sizes:
-            run('grub-mkfont', '-n', family, '-s', size, '-o', out / f'{family.lower()}-{size}.pf2', ROOT / 'assets/fonts' / filename)
+            run(mkfont, '-n', family, '-s', size, '-o', out / f'{family.lower()}-{size}.pf2', ROOT / 'assets/fonts' / filename)
 
 if __name__ == '__main__':
     main()
