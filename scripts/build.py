@@ -54,31 +54,13 @@ def generate_icons(source_dir, local_dir, output_dir):
         for name in expected:
             shutil.copy2(stage / name, output_dir / name)
 
-def generate_static_text(work, out):
+def generate_static_text(out):
     """Supersample fixed text with explicit bundled fonts and baseline positions."""
-    def render(name, width, height, labels, logo=False):
-        args = ['magick', '-size', f'{width * 4}x{height * 4}', 'xc:none']
-        if logo:
-            run('inkscape', ROOT / 'assets/artwork/logo.svg', '-w', '256',
-                '-h', '256', '-o', work / 'logo.png')
-            args += [work / 'logo.png', '-geometry', '+0+0', '-composite']
-        for text, font, size, color, x, baseline in labels:
-            args += ['-font', ROOT / 'assets/fonts' / font, '-pointsize', size * 4,
-                     '-fill', color, '-annotate', f'+{x * 4}+{baseline * 4}', text]
-        run(*args, '-resize', f'{width}x{height}', f'PNG32:{out / name}')
+    run('magick', '-size', '468x120', 'xc:none',
+        '-font', ROOT / 'assets/fonts/InterVariable.ttf', '-pointsize', '44',
+        '-kerning', '10', '-fill', '#7192ba', '-annotate', '+0+76', 'AUTO BOOT IN',
+        '-resize', '117x30', f'PNG32:{out / "auto-boot.png"}')
 
-    # Baselines match grub-mkfont ascents: Rajdhani 40 = 36, Inter 20 = 23.
-    render('branding.png', 280, 138, [
-        ('HOLONIGHT', 'Rajdhani-Regular.otf', 40, '#e6edff', 80, 41),
-        ('BOOT MANAGER', 'InterVariable.ttf', 20, '#95a7c7', 0, 131),
-    ], logo=True)
-    render('hints.png', 800, 26, [
-        ('UP / DOWN  Select     ENTER  Boot     E  Edit     C  Console     ESC  Back',
-         'InterVariable.ttf', 20, '#95a7c7', 0, 23),
-    ])
-    render('auto-boot.png', 144, 30, [
-        ('AUTO BOOT IN', 'InterVariable.ttf', 20, '#92e8ff', 0, 23),
-    ])
 
 def main():
     out = pathlib.Path(sys.argv[1]).resolve()
@@ -92,7 +74,25 @@ def main():
     wallpaper = ROOT / 'assets/wallpaper.png'
     run('inkscape', ROOT / 'assets/artwork/overlay.svg', '-w', '3840', '-h', '2160', '-o', work / 'overlay.png')
     run('magick', wallpaper, work / 'overlay.png', '-compose', 'over', '-composite', f'PNG24:{out / "wallpaper.png"}')
-    generate_static_text(work, out)
+    labels = (
+        ('BOOT MANAGER', 226, 180, 14, 7),
+        ('SIMPLE', 140, 326, 14, 8),
+        ('BEAUTIFUL', 140, 355, 14, 8),
+        ('YOURS', 140, 383, 14, 8),
+        ('Navigate', 168, 851, 14, 1.5),
+        ('Boot', 322, 851, 14, 1.5),
+        ('Edit entry', 441, 851, 14, 1.5),
+        ('Command line', 602, 851, 14, 1.5),
+    )
+    scale = 3840 / 1672
+    args = ['-font', ROOT / 'assets/fonts/InterVariable.ttf', '-fill', '#7192ba']
+    for label, x, y, size, tracking in labels:
+        args += ['-pointsize', str(size * scale), '-kerning', str(tracking * scale),
+                 '-annotate', f'+{round(x * scale)}+{round(y * scale)}', label]
+    run('magick', out / 'wallpaper.png', *args, f'PNG24:{out / "wallpaper.png"}')
+    generate_static_text(out)
+    for name in ('branding.png', 'hints.png'):
+        (out / name).unlink(missing_ok=True)
     (out / 'logo.png').unlink(missing_ok=True)
     (out / 'rajdhani-40.pf2').unlink(missing_ok=True)
     for name in ('normal', 'selected', 'scroll', 'thumb'):

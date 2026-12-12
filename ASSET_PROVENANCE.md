@@ -26,9 +26,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
   https://github.com/google/fonts/tree/main/ofl/rajdhani.
 
 Generated PNG and PF2 files belong under `build/` and inherit the applicable
-source asset licenses. Static branding, hints and timeout-prefix PNGs use the
-bundled fonts; branding also includes the unchanged logo. Rajdhani is used only
-for rasterization; Inter is also converted to PF2. Font conversion does not
+source asset licenses. The boot-specific mark and wordmark are traced from
+the owner-supplied mockup. Static captions and the timeout prefix use the
+bundled Inter font, which is also converted to PF2. Font conversion does not
 replace the OFL license.
 
 ## Tux Linux icon

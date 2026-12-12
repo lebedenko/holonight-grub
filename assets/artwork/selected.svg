@@ -4,8 +4,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="88" viewBox="0 0 128 88">
-  <path d="M8 1 H112 L127 16 V72 L112 87 H8 L1 80 V8 Z" fill="#102c46" fill-opacity=".78"/>
-  <path d="M8 1 H14 L6 10 V78 L14 87 H8 L1 80 V8 Z" fill="#32ddff"/>
-  <path d="M8 1 H112 L127 16 V72 L112 87 H8 L1 80 V8 Z" fill="none" stroke="#49d9ff" stroke-width="2"/>
-  <path d="M88 36 L96 44 L88 52" fill="none" stroke="#32ddff" stroke-width="2"/>
+  <path d="M8 1 H112 L127 16 V72 L112 87 H8 L1 80 V8 Z" fill="#102c46" fill-opacity=".69"/>
+  <path d="M8 1 H14 L6 10 V78 L14 87 H8 L1 80 V8 Z" fill="#23e3fa"/>
+  <path d="M8 1 H112 L127 16 V72 L112 87 H8 L1 80 V8 Z" fill="none" stroke="#2de4ff" stroke-width="1.15"/>
+  <path d="M88 36 L96 44 L88 52" fill="none" stroke="#23e3fa" stroke-width="1.15"/>
 </svg>

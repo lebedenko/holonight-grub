@@ -40,12 +40,10 @@ for resolution in ('1280x720', '1920x1080', '2560x1440'):
         assert (out / font).exists()
 assert text.count('id = "__timeout__"') == 3
 assert {p.name for p in out.glob('*.pf2')} == {'inter-20.pf2', 'inter-24.pf2'}
-for name, dimensions in (('branding.png', (280, 138)), ('hints.png', (800, 26)),
-                         ('auto-boot.png', (144, 30))):
-    data = (out / name).read_bytes()
-    assert struct.unpack('>II', data[16:24]) == dimensions, name
-    assert data[25] == 6, f'Static text needs transparency: {name}'
-assert 'text = "%d s"' in text
+prefix = (out / 'auto-boot.png').read_bytes()
+assert struct.unpack('>II', prefix[16:24]) == (117, 30), 'auto-boot.png'
+assert prefix[25] == 6, 'Timeout prefix needs transparency'
+assert 'text = "%ds"' in text
 assert 'num_ticks = 0' in text and 'center_bitmap = "auto-boot.png"' in text
-assert not re.search(r'text = "(?!%d s)[^"\n]+"', text)
+assert not re.search(r'text = "(?!%ds)[^"\n]+"', text)
 print('Resource paths, static text, PNGs, nine-slices, PF2 names and GRUB configurations passed.')

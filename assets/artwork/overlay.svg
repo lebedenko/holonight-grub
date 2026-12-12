@@ -2,7 +2,65 @@
 SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<defs><linearGradient id="a"><stop stop-color="#65dcff"/><stop offset="1" stop-color="#8061d8"/></linearGradient></defs>
-<g fill="none" stroke="url(#a)" opacity=".5"><path d="M48 0V72 M104 300V710L336 870H800 M1860 0V246 M1860 730V850 M48 982L106 928H800L870 962H1500L1580 938H1800L1870 980V1026H106Z"/><path d="M740 156L758 140H1080 M160 472H245"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="940" viewBox="0 0 1672 940">
+  <defs>
+    <linearGradient id="shade" x2="0%" y2="100%">
+      <stop stop-color="#030710" stop-opacity=".48"/>
+      <stop offset=".8" stop-color="#050914" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#040710" stop-opacity=".86"/>
+    </linearGradient>
+    <linearGradient id="mark" x2="100%" y2="100%">
+      <stop stop-color="#23e6ed"/><stop offset=".55" stop-color="#3389f1"/>
+      <stop offset="1" stop-color="#7750f3"/>
+    </linearGradient>
+    <linearGradient id="wordmark">
+      <stop stop-color="#3b9eff"/><stop offset="1" stop-color="#1ddcf3"/>
+    </linearGradient>
+    <linearGradient id="accent">
+      <stop stop-color="#27dff6"/><stop offset=".52" stop-color="#416bd2"/>
+      <stop offset="1" stop-color="#182945"/>
+    </linearGradient>
+    <linearGradient id="perimeter" x2="0%" y2="100%">
+      <stop stop-color="#142036"/><stop offset=".65" stop-color="#1e3963"/>
+      <stop offset=".92" stop-color="#427fff"/><stop offset="1" stop-color="#1dc8ee"/>
+    </linearGradient>
+    <linearGradient id="footer">
+      <stop stop-color="#4078ad"/><stop offset=".62" stop-color="#213952"/>
+      <stop offset="1" stop-color="#111c2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1672" height="940" fill="url(#shade)"/>
+  <path d="M42 850 100 802H703L776 846H1361L1411 811H1582L1627 849V875L1607 891H93Z"
+        fill="#040812" fill-opacity=".45" stroke="url(#footer)"/>
+  <g fill="none">
+    <path d="M41 0V63 M91 283V620L294 759H452 M0 601L97 666V721"
+          stroke="url(#perimeter)"/>
+    <path d="M1274 0V568 M1588 203V286" stroke="#365781" opacity=".5"/>
+    <path d="M1622 0V215" stroke="#233a61" stroke-width="4" opacity=".75"/>
+    <path d="M1588 309V397 M1621 667V744" stroke="url(#perimeter)"/>
+    <path d="M1536 702L1593 657H1618L1672 602 M1618 666L1672 644"
+          stroke="url(#accent)" opacity=".7"/>
+    <path d="M647 153L661 139H940" stroke="url(#footer)"/>
+    <path d="M140 411H214 M1447 178H1511 M1439 782H1549L1582 810"
+          stroke="url(#accent)" stroke-width="1.5"/>
+    <path d="M133 176L100 157Q96 155 96 151V113Q96 109 100 107L133 88Q137 85 141 88L173 107Q177 109 177 113V151Q177 155 173 157L144 174V142"
+          stroke="url(#mark)" stroke-width="8" stroke-linejoin="round"/>
+    <g transform="translate(226 119) scale(1.05 1)" stroke-width="2.8" stroke-linejoin="round">
+      <path d="M0 0V24M26 0V24M0 12H26
+               M47 2Q47 1 49 1H70Q72 1 72 3V21Q72 23 70 23H49Q47 23 47 21Z
+               M92 0V23H115
+               M133 2Q133 1 135 1H156Q158 1 158 3V21Q158 23 156 23H135Q133 23 133 21Z" stroke="#f2f4fa"/>
+      <path d="M178 24V1L201 23V0 M222 0V24 M267 5V2H244V23H267V13H256
+               M289 0V24M312 0V24M289 12H312 M329 2H350M339 2V24"
+            stroke="url(#wordmark)" stroke-width="3.6"/>
+    </g>
+    <g stroke="#53749a" stroke-width="1.25">
+      <rect x="134" y="834" width="18" height="23" rx="4"/>
+      <rect x="282" y="834" width="24" height="23" rx="4"/>
+      <rect x="402" y="834" width="23" height="23" rx="4"/>
+      <rect x="563" y="834" width="23" height="23" rx="4"/>
+      <path d="M139 842L143 838 147 842 M139 849L143 853 147 849 M300 841V847H288L292 843M288 847L292 851
+               M417 840H411V851H417M411 845H416 M578 842Q577 837 572 842V850Q577 854 578 849"/>
+    </g>
+  </g>
+</svg>
