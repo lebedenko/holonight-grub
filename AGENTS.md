@@ -51,7 +51,7 @@ Start with the narrowest relevant check, then run broader checks when the change
 
 For visual changes, inspect actual QEMU captures; static checks alone do not establish rendering correctness. Cover UEFI at 1280×720, 1920×1080, and 2560×1440 plus BIOS smoke testing when layout or rendering changes warrant it. Check selection, submenu return, scrolling, long-title clipping, missing icons, and countdown cancellation/expiry. Verify captured dimensions because firmware can fall back to another graphics mode. Evidence is saved under `build/evidence/`; repeated runs replace evidence for the same configuration.
 
-Build and preview tools are listed in `README.md`. Do not claim physical-machine, Secure Boot, or additional toolchain compatibility without testing it.
+Build and preview tools are listed in `docs/DEVELOPMENT.md`. Do not claim physical-machine, Secure Boot, or additional toolchain compatibility without testing it.
 
 ## Safety
 
