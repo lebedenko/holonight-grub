@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Andrii L <lebeden@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+# actionlint 1.7.12 predates this GitHub-hosted runner label.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
