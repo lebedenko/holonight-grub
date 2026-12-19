@@ -5,6 +5,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 # HoloNight GRUB development
 
+Before changing fixed boot styling within existing offline and deployment constraints, read the umbrella theme usage rules
+([coordinated checkout](../../docs/design/theme-usage.md) · [standalone](https://github.com/lebedenko/holonight/blob/main/docs/design/theme-usage.md)).
+
 Requirements: Python 3, CMake ≥3.20, Task, Inkscape, ImageMagick 7, GRUB tools
 (`grub-mkfont`, `grub-mkrescue`, `grub-script-check`), xorriso, mtools,
 QEMU x86 and OVMF. Both GRUB `x86_64-efi` and `i386-pc` modules are needed for

@@ -5,6 +5,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 # Agent instructions
 
+Before changing fixed boot styling within existing offline and deployment constraints, read the umbrella theme usage rules
+([coordinated checkout](../docs/design/theme-usage.md) · [standalone](https://github.com/lebedenko/holonight/blob/main/docs/design/theme-usage.md)).
+
 ## Communication and work style
 
 - Communicate in English, including plans, status updates, summaries, and final answers. Use Russian or Ukrainian only when explicitly requested in the current message.
